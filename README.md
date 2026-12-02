@@ -1,36 +1,75 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Maison de Parfum — Brand Landing Page
 
-## Getting Started
+Sebuah *landing page* bergaya minimalis dan editorial yang dirancang untuk **Maison de Parfum**, sebuah rumah parfum artisan. Dibangun untuk menampilkan identitas merek (*brand identity*), cerita di balik setiap racikan, serta koleksi parfum andalan dengan estetika modern dan bersih.
 
-First, run the development server:
+## 📖 Tentang Proyek Ini
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+Saat ini, repositori ini berfungsi sebagai ***landing page* statis untuk *branding*** yang berfokus pada presentasi visual dan penyampaian cerita (*storytelling*) merek.
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 🚀 Visi Masa Depan (Pemberdayaan UMKM Parfum)
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+Ke depannya, proyek ini direncanakan untuk dikembangkan menjadi ***template* website terbuka yang mudah dikustomisasi**, khusus untuk para pelaku **UMKM** yang bergerak di industri parfum dan wewangian. Tujuannya adalah membantu peracik parfum lokal memiliki kehadiran digital berkelas tanpa harus membangun website dari nol.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🛠️ Dibangun Dengan
 
-## Learn More
+* [**Next.js**](https://nextjs.org/) - Framework React untuk produksi
+* [**Tailwind CSS**](https://tailwindcss.com/) - Framework CSS *utility-first* untuk *styling*
+* [**React Icons**](https://react-icons.github.io/react-icons/) - Kumpulan ikon yang bersih dan mudah dikustomisasi
 
-To learn more about Next.js, take a look at the following resources:
+## ✨ Fitur (Saat Ini)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+* **UI/UX Editorial & Mewah:** Tipografi yang bersih dan palet warna hangat yang disesuaikan khusus untuk *branding* parfum.
+* **Desain Responsif:** Tampilan optimal untuk perangkat desktop, tablet, maupun *mobile*.
+* **Bagian Storytelling Merek:** Area khusus untuk filosofi merek (*Rumah & Racikan*), koleksi pilihan (*Koleksi*), dan informasi gerai (*Butik*).
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## 🏁 Memulai (Instalasi Lokal)
 
-## Deploy on Vercel
+Untuk menjalankan salinan proyek ini di komputer lokal Anda, ikuti langkah-langkah berikut:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### Prasyarat
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Pastikan Anda sudah menginstal Node.js di komputer Anda.
+
+* npm
+  ```bash
+  npm install npm@latest -g
+  ```
+
+### Instalasi
+
+1. *Clone* repositori ini
+   ```bash
+   git clone https://github.com/yozuk012/web-parfume.git
+   ```
+
+2. Masuk ke direktori proyek
+   ```bash
+   cd web-parfume
+   ```
+
+3. Instal paket NPM
+   ```bash
+   npm install
+   ```
+
+4. Jalankan server pengembangan (*development*)
+   ```bash
+   npm run dev
+   ```
+
+5. Buka [http://localhost:3000](http://localhost:3000) di browser Anda untuk melihat hasilnya.
+
+## 🗺️ Rencana Pengembangan (Roadmap)
+
+* [x] Tampilan antarmuka (UI) awal *Brand Landing Page*
+* [ ] Navigasi *mobile* yang lebih interaktif & animasi halus
+* [ ] Katalog produk dinamis menggunakan JSON atau CMS sederhana
+* [ ] File konfigurasi mudah (tema warna, logo, dan daftar aroma) agar siap pakai oleh berbagai UMKM parfum
+
+## 🤝 Kontribusi
+
+Kontribusi, ide, dan saran selalu terbuka—terutama terkait fitur-fitur yang dapat membantu UMKM parfum lokal berkembang!
+
+## 📄 Lisensi
+
+Didistribusikan di bawah Lisensi MIT. Lihat file `LICENSE` untuk informasi lebih lanjut.
