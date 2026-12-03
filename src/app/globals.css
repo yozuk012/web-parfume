@@ -1,9 +1,20 @@
 /* src/app/globals.css */
-@import url("https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap");
+
+/*
+ * Jangan menggunakan @import Google Fonts di sini.
+ *
+ * Cormorant Garamond dan Plus Jakarta Sans sudah dimuat
+ * melalui next/font/google pada src/app/layout.js.
+ */
+
 @import "tailwindcss";
 
-/* ===== Design tokens — padanan :root & tailwind.config di index.html ===== */
+/* ================================================================ */
+/* DESIGN TOKENS                                                    */
+/* ================================================================ */
+
 @theme {
+  /* Warna */
   --color-alabaster: #faf9f6;
   --color-limestone: #f0ede6;
   --color-obsidian: #141414;
@@ -11,31 +22,127 @@
   --color-sand: #dcd7cd;
   --color-bronze: #8c6d46;
 
-  --font-editorial: "Cormorant Garamond", Georgia, serif;
-  --font-sans: "Plus Jakarta Sans", Arial, sans-serif;
+  /*
+   * Menghubungkan font Tailwind dengan variabel next/font.
+   *
+   * Penggunaan:
+   * font-editorial
+   * font-sans
+   */
+  --font-editorial:
+    var(--font-cormorant),
+    Georgia,
+    "Times New Roman",
+    serif;
+
+  --font-sans:
+    var(--font-jakarta),
+    Arial,
+    Helvetica,
+    sans-serif;
 }
 
-/* ===== Base styles — padanan CSS dasar index.html ===== */
+/* ================================================================ */
+/* BASE STYLES                                                       */
+/* ================================================================ */
+
 @layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
   html {
     overflow-x: clip;
     scroll-padding-top: 92px;
+
+    background-color: var(--color-alabaster);
   }
 
   body {
+    min-height: 100vh;
     margin: 0;
+    overflow-x: clip;
+
     background-color: var(--color-alabaster);
     color: var(--color-obsidian);
-    font-family: var(--font-sans);
+
+    font-family:
+      var(--font-jakarta),
+      Arial,
+      Helvetica,
+      sans-serif;
+
     font-size: 16px;
+    font-weight: 400;
     line-height: 1.65;
+
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  /*
+   * Heading tidak otomatis memakai font editorial.
+   * Font editorial diterapkan melalui class font-editorial
+   * agar sama dengan struktur HTML asli.
+   */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p {
+    margin-top: 0;
+  }
+
+  img,
+  picture,
+  video,
+  canvas,
+  svg {
+    display: block;
+    max-width: 100%;
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    color: inherit;
+    font: inherit;
+  }
+
+  button,
+  a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button {
+    border: 0;
   }
 
   :focus-visible {
     outline: 2px solid var(--color-bronze);
     outline-offset: 4px;
   }
+
+  ::selection {
+    background-color: var(--color-bronze);
+    color: var(--color-alabaster);
+  }
 }
+
+/* ================================================================ */
+/* RESPONSIVE BASE                                                   */
+/* ================================================================ */
 
 @media (max-width: 767px) {
   html {
@@ -43,11 +150,14 @@
   }
 }
 
-/* ================================================================= */
-/* ===== ANIMASI GLOBAL — letakkan SELALU di paling bawah file ===== */
-/* ================================================================= */
+/* ================================================================ */
+/* TITLE REVEAL                                                      */
+/* ================================================================ */
 
-/* Title reveal — padanan .title-mask / .title-line di index.html */
+/*
+ * Padanan .title-mask dan .title-line dari HTML asli.
+ */
+
 .title-mask {
   display: block;
   overflow: hidden;
@@ -56,8 +166,13 @@
 
 .title-line {
   display: block;
+
   transform: translate3d(0, 112%, 0);
-  animation: title-reveal 550ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+  animation:
+    title-reveal 550ms
+    cubic-bezier(0.16, 1, 0.3, 1)
+    forwards;
 }
 
 @keyframes title-reveal {
@@ -66,7 +181,41 @@
   }
 }
 
+/* ================================================================ */
+/* DIALOG DAN MOBILE MENU                                            */
+/* ================================================================ */
+
+dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+#mobile-menu[open] {
+  display: flex;
+}
+
+/* ================================================================ */
+/* REDUCED MOTION                                                    */
+/* ================================================================ */
+
 @media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
   .title-line {
     transform: none;
     animation: none;
@@ -77,17 +226,4 @@
   html {
     scroll-behavior: smooth;
   }
-}
-
-dialog:modal {
-  overscroll-behavior: contain;
-}
-
-#mobile-menu[open] {
-  display: flex;
-}
-
-dialog::backdrop {
-  overflow: hidden;
-  overscroll-behavior: contain;
 }
